@@ -38,7 +38,8 @@ public class Cellulare {
 			
 		}
 		public void chiamata(String numeroTelefonico, int minutiDurata) {
-			if (creditoDisponibile > 0 && tariffa > 0 && minutiDurata > 0) {
+			
+			if (minutiDurata > 0) {
 				double costoChiamata = (tariffa * minutiDurata) / 100;
 			
 				if (creditoDisponibile >= costoChiamata) {
@@ -63,7 +64,7 @@ public class Cellulare {
 			} else {
 
 			        System.out.println("Impossibile effettuare la chiamata!");
-			        System.out.println("Credito assente o tariffa non impostata.");
+			        System.out.println("Durata della chiamata non valida.");
 			    }
 			}
 		
