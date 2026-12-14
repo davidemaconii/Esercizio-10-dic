@@ -5,6 +5,13 @@ public class Cellulare {
 	private int chiamateEffettuate;
 	private double tariffa;
 	
+	public double getCreditoDisponibile() {
+		return creditoDisponibile;
+	}
+	
+	public double getTariffa() {
+		return tariffa;
+	}
 	public void ricarica(double importo) {
 		
 		if(importo == 5 || importo == 10 || importo == 25) {
@@ -37,9 +44,7 @@ public class Cellulare {
 				if (creditoDisponibile >= costoChiamata) {
 					
 					creditoDisponibile -= costoChiamata;
-					
-					chiamateEffettuate++;
-					
+										
 					System.out.println("Chiamata al numero: " + numeroTelefonico);
 			        System.out.println("Durata: " + minutiDurata + " minuti");
 			        System.out.println("Costo chiamata: " + costoChiamata + " euro");
@@ -48,11 +53,12 @@ public class Cellulare {
 				} else {
 					
 					creditoDisponibile = 0; 
-					
-					chiamateEffettuate++;
-					
+										
 					System.out.println("Chiamata interrotta! Credito insufficiente.");
-		            System.out.println("Credito residuo: " + creditoDisponibile + " euro");				}
+		            System.out.println("Credito residuo: " + creditoDisponibile + " euro");			
+		        }
+				
+				chiamateEffettuate++;
 				
 			} else {
 

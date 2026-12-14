@@ -36,11 +36,22 @@ public class CellulareTest {
                     break;
 
                 case 3:
-                    System.out.print("Inserisci numero telefonico: ");
-                    String numeroTelefonico = input.next();
-                    System.out.print("Inserisci durata della chiamata in minuti: ");
-                    int minutiDurata = input.nextInt();
-                    mioCellulare.chiamata(numeroTelefonico, minutiDurata);
+                	if (mioCellulare.getCreditoDisponibile() >0 && mioCellulare.getTariffa() > 0) {
+                		
+	                    System.out.print("Inserisci numero telefonico: ");
+	                    String numeroTelefonico = input.next();
+	                    
+	                    System.out.print("Inserisci durata della chiamata in minuti: ");
+	                    int minutiDurata = input.nextInt();
+	                    
+	                    mioCellulare.chiamata(numeroTelefonico, minutiDurata);
+	                    
+                	} else {
+                		
+                		System.out.println("Impossibile effettuare la chiamata!");
+                		System.out.println("Credito assente o tariffa non impostata.");
+
+                	}
                     break;
 
                 case 4:
@@ -68,7 +79,7 @@ public class CellulareTest {
         } while (scelta != 7);
 
         input.close();
-
+        System.exit(0);
     }
 
 }
